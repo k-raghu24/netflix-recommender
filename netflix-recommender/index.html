@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Netflix Content Recommender</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Netflix Content Recommender</h1>
+    <p>Find similar titles from genre, type, director, country and rating</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Pick a title</h2>
+      <div class="search-row">
+        <div class="search-wrap">
+          <input id="searchBox" type="search" placeholder="Search a title, for example Ganglands" autocomplete="off">
+          <ul id="suggestions" class="suggestions"></ul>
+        </div>
+        <select id="countSelect" aria-label="Number of recommendations">
+          <option value="5">5 results</option>
+          <option value="8">8 results</option>
+          <option value="10" selected>10 results</option>
+        </select>
+        <button id="randomBtn" class="action">Surprise me</button>
+      </div>
+      <div class="try">
+        <span>Try:</span>
+        <div id="examples" class="chips"></div>
+      </div>
+    </section>
+
+    <section id="resultArea" class="card">
+      <h2>You picked</h2>
+      <div id="selected"></div>
+      <h2 class="spaced">Because you watched this, you may like</h2>
+      <div id="recs" class="rec-grid"></div>
+      <p class="note">Titles with identical profiles all score 100%, and their order among ties is arbitrary. Click any card to get recommendations for it.</p>
+    </section>
+
+    <section class="card">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Features:</strong> type, genres (counted twice), director, country and rating become one text profile per title.</li>
+        <li><strong>TF-IDF:</strong> the profiles become numeric vectors, so rare tokens such as a director count more than common ones.</li>
+        <li><strong>Cosine similarity:</strong> every pair of titles gets a score between 0 and 1.</li>
+        <li><strong>Recommend:</strong> the titles with the highest scores are returned.</li>
+      </ol>
+      <h3>Quality on 500 sampled titles</h3>
+      <div id="metrics" class="kpis"></div>
+      <p class="note">These scores measure genre agreement. Genres are also an input to the model, so they are a sanity check, not proof of real-world quality.</p>
+    </section>
+  </main>
+
+  <footer>Content-based recommender built from the Netflix titles dataset</footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
